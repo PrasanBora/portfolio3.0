@@ -16,22 +16,33 @@ export default function WorksClient() {
           Selected work
         </h1>
         <p className="lead mt-4 max-w-2xl">
-          Products I&apos;ve shipped — AI platforms, SaaS apps, client sites,
+          Products I&apos;ve shipped — B2B SaaS, AI platforms, client sites,
           a bit of e-commerce.
         </p>
       </motion.div>
 
       <section className="space-y-12" aria-label="Featured client and product work">
         <WorkCard
+          imageSrc="/images/works/promosync-hero.svg"
+          imageAlt="Promosync — promotion planning and compliance platform"
+          eyebrow="B2B SaaS · 2026–Present"
+          title="Promosync"
+          subtitle="Promotion planning & compliance platform"
+          description="Founding engineer on a platform that helps FMCG suppliers plan promotions and stay compliant with major Australian retailers. Built the retailer integrations for 7-Eleven, Ampol, BP, Foodland and others: exports that match each retailer's submission format byte-for-byte, and parsers that read confirmation files to verify compliance. Multi-tenant isolation runs on PostgreSQL Row-Level Security with dedicated security testing, and a versioned change-request workflow ships with audit logging and visual compare views."
+          ctaHref="https://www.promosync.ai/"
+          ctaLabel="Visit Promosync"
+          tags={["PostgreSQL", "Row-Level Security", "Retailer Integrations", "Audit Logging", "Claude Code"]}
+        />
+        <WorkCard
           imageSrc="/images/works/chefadora-hero.png"
           imageAlt="Chefadora — AI cooking assistant app"
-          eyebrow="AI Platform · 2024–Present"
+          eyebrow="AI Platform · 2024–2026"
           title="Chefadora"
-          subtitle="AI-powered cooking assistant"
-          description="Built the Cooking Mode feature end-to-end and the AI agents that run most of the platform's day-to-day ops. Full stack — React Native, Next.js, Node.js."
+          subtitle="AI-powered recipe platform · 100K+ monthly users, 180+ countries"
+          description="Led Cooking Mode end-to-end, a real-time assistant that guides you through a recipe step by step. Built Adora, the conversational assistant for recipe discovery, and an LLM-as-a-Judge evaluation framework to benchmark prompt quality. Architected the global Stripe subscription platform, the backend and data-ingestion pipeline, and CI/CD that cut deploy time by 70%. On mobile, cut React Native startup time by 40%."
           ctaHref="https://www.chefadora.com/cooking-ai"
           ctaLabel="See the product"
-          tags={["React Native", "Next.js", "Node.js", "AI Agents"]}
+          tags={["React Native", "Next.js", "Node.js", "Stripe", "LLM Evals", "AWS", "Terraform"]}
         />
         <WorkCard
           imageSrc="/images/projects/physio-hero.png"
@@ -39,7 +50,7 @@ export default function WorksClient() {
           eyebrow="Client Work · 2025"
           title="Korperheil"
           subtitle="Physiotherapy clinic website"
-          description="Fast, clean site for a physio clinic. Built for Core Web Vitals, accessibility, and turning visitors into booked appointments."
+          description="Production-ready site for a physio clinic, with a blog, an appointment-booking system and a responsive UI. Built for Core Web Vitals, accessibility, and turning visitors into booked appointments."
           ctaHref="https://korperheil.com"
           ctaLabel="Visit site"
           tags={["Next.js", "Tailwind CSS", "SEO"]}

@@ -7,19 +7,44 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const featuredWorks = [
+type FeaturedWorkItem = {
+  id: number;
+  category: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+  tags: string[];
+};
+
+const featuredWorks: FeaturedWorkItem[] = [
+  {
+    id: 0,
+    category: "B2B SaaS · Current",
+    title: "Promosync",
+    subtitle: "Promotion planning & compliance platform",
+    description:
+      "Founding engineer on a platform for FMCG suppliers selling into major Australian retailers. Built retailer integrations that export promotion plans byte-for-byte in each retailer's format and verify compliance from confirmation files, on multi-tenant Postgres with Row-Level Security.",
+    image: "/images/works/promosync-hero.svg",
+    imageAlt:
+      "Promosync — promotion planning and compliance platform built by Prasan Bora",
+    href: "https://www.promosync.ai/",
+    tags: ["PostgreSQL", "Row-Level Security", "Retailer Integrations", "Claude Code"],
+  },
   {
     id: 1,
     category: "AI Platform",
     title: "Chefadora",
-    subtitle: "AI-powered cooking assistant",
+    subtitle: "AI-powered recipe platform",
     description:
-      "Built the Cooking Mode feature and AI agents that handle most of the platform's operations. Working across the full stack—React Native, Next.js, and Node.js.",
+      "100K+ monthly users across 180+ countries. Led Cooking Mode, a real-time guided cooking assistant, built the Adora conversational assistant and the Stripe subscription platform, and ran the CI/CD behind them.",
     image: "/images/works/chefadora-hero.png",
     imageAlt:
-      "Chefadora AI cooking assistant — Prasan Bora built the Cooking Mode feature and AI agents",
+      "Chefadora AI cooking assistant — Prasan Bora built Cooking Mode, Adora and the Stripe subscription platform",
     href: "https://www.chefadora.com/cooking-ai",
-    tags: ["React Native", "Next.js", "Node.js"],
+    tags: ["React Native", "Next.js", "Node.js", "Stripe", "LLMs"],
   },
   {
     id: 2,
@@ -27,7 +52,7 @@ const featuredWorks = [
     title: "Korperheil",
     subtitle: "Physiotherapy clinic website",
     description:
-      "A clean, fast website for a physiotherapy clinic. Focused on performance and getting visitors to book appointments.",
+      "A production-ready site for a physiotherapy clinic: blog, appointment booking, and a responsive UI. Focused on performance and getting visitors to book.",
     image: "/images/projects/physio-hero.png",
     imageAlt:
       "Korperheil physiotherapy clinic website built by Prasan Bora",
@@ -54,7 +79,7 @@ const itemVariants = {
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 

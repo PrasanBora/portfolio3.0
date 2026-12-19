@@ -11,6 +11,7 @@ export const metadata: Metadata = buildMetadata({
     "Prasan Bora work",
     "Prasan Bora projects",
     "Prasan Bora portfolio",
+    "Promosync engineer",
     "Chefadora developer",
     "Korperheil website",
     "Himalayan Valley e-commerce",
@@ -20,17 +21,25 @@ export const metadata: Metadata = buildMetadata({
 
 const works = [
   {
+    name: "Promosync",
+    url: "https://www.promosync.ai/",
+    image: absoluteUrl("/images/works/promosync-hero.svg"),
+    description:
+      "Promotion planning and compliance B2B SaaS for FMCG suppliers selling into major Australian retailers. Retailer-format exports, confirmation-file verification, and multi-tenant isolation with PostgreSQL Row-Level Security.",
+  },
+  {
     name: "Chefadora",
     url: "https://www.chefadora.com/cooking-ai",
     image: absoluteUrl("/images/works/chefadora-hero.png"),
     description:
-      "AI-powered cooking assistant. Built Cooking Mode and AI agents end-to-end.",
+      "AI-powered recipe platform serving 100K+ monthly users across 180+ countries. Built Cooking Mode, the Adora assistant, and the Stripe subscription platform.",
   },
   {
     name: "Korperheil",
     url: "https://korperheil.com",
     image: absoluteUrl("/images/projects/physio-hero.png"),
-    description: "Physiotherapy clinic website focused on speed and conversions.",
+    description:
+      "Physiotherapy clinic website with a blog and appointment booking, focused on speed and conversions.",
   },
   {
     name: "Himalayan Valley",
