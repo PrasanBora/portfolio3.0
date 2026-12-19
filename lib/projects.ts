@@ -14,7 +14,7 @@ export type Project = {
 }
 
 // Single source of truth for the Projects page. Rendered on the server so the
-// content is in the HTML crawlers receive; also served by /api/projects.
+// content is in the HTML crawlers receive.
 export const projects: Project[] = [
   {
     id: "llm-inference-gateway",
