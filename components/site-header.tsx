@@ -24,7 +24,7 @@ const socialLinks = [
     label: "GitHub",
   },
   {
-    href: "https://www.linkedin.com/in/prasan-bora-943293184/",
+    href: "https://www.linkedin.com/in/prasan-bora/",
     icon: Linkedin,
     label: "LinkedIn",
   },

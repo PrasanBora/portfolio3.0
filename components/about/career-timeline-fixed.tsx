@@ -14,7 +14,7 @@ export type TimelineItem = {
 
 function getRoleIcon(title: string) {
   const t = title.toLowerCase()
-  if (t.includes("intern")) return GraduationCap
+  if (t.includes("intern") || t.includes("b.tech")) return GraduationCap
   if (t.includes("ambassador") || t.includes("head") || t.includes("member")) return Users
   if (t.includes("operations")) return Award
   return Briefcase

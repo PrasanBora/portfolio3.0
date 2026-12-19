@@ -5,9 +5,9 @@ export const SITE = {
   fullName: "Prasan Bora",
   role: "Software Engineer & Full Stack Developer",
   shortDescription:
-    "Prasan Bora — Software Engineer and Full Stack Developer building web, mobile, and AI products with Next.js, React Native, NestJS, and TypeScript.",
+    "Prasan Bora — Founding Software Engineer at Promosync. Full stack developer building web, mobile, and AI products with Next.js, React Native, NestJS, and TypeScript.",
   longDescription:
-    "Prasan Bora is a software engineer and full stack developer based in India. He builds scalable web applications, React Native mobile apps, NestJS backends, and AI-powered features. Explore Prasan Bora's portfolio, projects, work experience, and tech stack.",
+    "Prasan Bora is a software engineer and full stack developer based in New Delhi, India, and founding software engineer at Promosync. He builds multi-tenant SaaS platforms, React Native mobile apps, NestJS backends, and LLM-powered features. Explore Prasan Bora's portfolio, projects, work experience, and tech stack.",
   // Live deployment. prasanbora.app is not registered (NXDOMAIN), so canonicals,
   // sitemap, OG images and JSON-LD must not point at it. If you register the
   // domain and attach it in Vercel, change `url` and `domain` back together.
@@ -20,14 +20,17 @@ export const SITE = {
   themeColor: "#0a0a0a",
   social: {
     github: "https://github.com/PrasanBora",
-    linkedin: "https://www.linkedin.com/in/prasan-bora-943293184/",
+    linkedin: "https://www.linkedin.com/in/prasan-bora/",
     leetcode: "https://leetcode.com/u/unknown__/",
     instagram: "https://www.instagram.com/prasan_bora/",
     devto: "https://dev.to/prasan_bora",
   },
-  jobTitle: "Software Engineer",
-  workCompany: "Chefadora",
+  jobTitle: "Founding Software Engineer",
+  workCompany: "Promosync",
+  workCompanyUrl: "https://www.promosync.ai",
+  education: "Maharaja Agrasen Institute of Technology",
   location: {
+    city: "New Delhi",
     country: "India",
     countryCode: "IN",
   },
@@ -51,8 +54,16 @@ export const SITE = {
     "AWS",
     "Vercel",
     "Docker",
-    "AI Agents",
+    "Terraform",
+    "CI/CD",
+    "Stripe",
+    "Multi-tenant Architecture",
+    "PostgreSQL Row-Level Security",
+    "LLM Integration",
+    "LLM Evaluation",
+    "Prompt Engineering",
     "OpenAI API",
+    "Anthropic Claude API",
     "System Design",
     "Performance Optimization",
   ],
@@ -63,6 +74,7 @@ export const SITE = {
     "Prasan Bora Software Engineer",
     "Software Developer Prasan Bora",
     "Full Stack Developer Prasan Bora",
+    "Prasan Bora Promosync",
     "Prasan Bora Chefadora",
     "Prasan Bora React Native",
     "Prasan Bora Next.js",
@@ -153,10 +165,16 @@ export function personJsonLd() {
     worksFor: {
       "@type": "Organization",
       name: SITE.workCompany,
-      url: "https://www.chefadora.com",
+      url: SITE.workCompanyUrl,
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: SITE.education,
+      address: { "@type": "PostalAddress", addressLocality: "Delhi", addressCountry: SITE.location.countryCode },
     },
     address: {
       "@type": "PostalAddress",
+      addressLocality: SITE.location.city,
       addressCountry: SITE.location.countryCode,
     },
     nationality: {
@@ -196,13 +214,15 @@ export function professionalServiceJsonLd() {
     url: SITE.url,
     image: absoluteUrl("/images/profile/profile.png"),
     description:
-      "Freelance and full-time software engineering services by Prasan Bora — web apps, mobile apps, backend APIs, performance fixes, and technical consulting.",
+      "Freelance and full-time software engineering services by Prasan Bora — web apps, mobile apps, backend APIs, AI and LLM integrations, CI/CD, performance fixes, and technical consulting.",
     provider: { "@id": `${SITE.url}/#person` },
     areaServed: { "@type": "Country", name: "Worldwide" },
     serviceType: [
       "Web Application Development",
       "Mobile App Development",
       "Backend API Development",
+      "AI & LLM Integration",
+      "CI/CD & DevOps",
       "Performance Optimization",
       "Technical Consulting",
       "Code Review",

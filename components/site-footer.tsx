@@ -13,7 +13,7 @@ import {
 export function SiteFooter() {
   const socialLinks = [
     {
-      href: "https://www.linkedin.com/in/prasan-bora-943293184/",
+      href: "https://www.linkedin.com/in/prasan-bora/",
       icon: Linkedin,
       label: "LinkedIn",
       hoverColor: "hover:text-[#0077b5]",
@@ -50,8 +50,9 @@ export function SiteFooter() {
               <span className="font-semibold text-lg">Prasan Bora</span>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-              Software engineer based in India. I build web, mobile and AI
-              products — mostly with Next.js, React Native and TypeScript.
+              Founding software engineer at Promosync, based in New Delhi. I
+              build web, mobile and AI products — mostly with Next.js, React
+              Native and TypeScript.
             </p>
             {/* Social Links */}
             <ul className="flex items-center gap-4 list-none p-0 m-0" aria-label="Prasan Bora on social media">

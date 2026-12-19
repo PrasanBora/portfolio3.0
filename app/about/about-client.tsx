@@ -4,7 +4,23 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CareerTimelineFixed } from "@/components/about/career-timeline-fixed";
-import { ExternalLink, FileText } from "lucide-react";
+import { ExternalLink, FileText, Trophy } from "lucide-react";
+
+const recentWork = [
+  "Founding engineer at Promosync: promotion planning and compliance SaaS for FMCG suppliers selling into major Australian retailers",
+  "Retailer integrations (7-Eleven, Ampol, BP, Foodland and more) that export plans byte-for-byte and verify compliance from confirmation files",
+  "Multi-tenant isolation on PostgreSQL Row-Level Security, with security tests to back it up",
+  "Cooking Mode and Adora at Chefadora: AI cooking and recipe-discovery assistants for 100K+ monthly users",
+  "A Stripe subscription platform for recurring billing across international markets",
+  "An LLM-as-a-Judge framework to benchmark prompt quality before it hits production",
+  "CI/CD on Docker, AWS and Terraform that cut deploy time by 70%, and React Native startup time down 40%",
+];
+
+const achievements = [
+  "Solved 950+ data structures & algorithms problems; LeetCode global contest rank 363, rating 1750+",
+  "Hacktoberfest 2024: multiple merged pull requests focused on performance and scalability fixes",
+  "HackerRank Problem Solving certifications (Basic and Intermediate)",
+];
 
 export default function AboutClient() {
   return (
@@ -26,7 +42,8 @@ export default function AboutClient() {
             viewport={{ once: true }}
             transition={{ duration: 0.35 }}>
             Full stack. React Native on mobile, Next.js on the web, NestJS and
-            Prisma on the backend — whatever the problem actually needs.
+            Prisma on the backend, LLMs where they earn their place — whatever
+            the problem actually needs. Based in New Delhi.
           </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 8 }}
@@ -37,55 +54,16 @@ export default function AboutClient() {
           </motion.p>
           <div>
             <ul className="list-disc pl-5 leading-relaxed space-y-1">
-              <motion.li
-                initial={{ opacity: 0, y: 6 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3 }}>
-                AI agents that took ~80% of manual ops off the team
-              </motion.li>
-              <motion.li
-                initial={{ opacity: 0, y: 6 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: 0.05 }}>
-                Cooking Mode — built it from scratch and shipped to production
-              </motion.li>
-              <motion.li
-                initial={{ opacity: 0, y: 6 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: 0.1 }}>
-                Mobile perf work — chased down the lag users were actually feeling
-              </motion.li>
-              <motion.li
-                initial={{ opacity: 0, y: 6 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: 0.15 }}>
-                CI/CD pipeline so deploys stopped eating our afternoons
-              </motion.li>
-              <motion.li
-                initial={{ opacity: 0, y: 6 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: 0.2 }}>
-                Backend APIs and architecture that held up as the product grew
-              </motion.li>
-              <motion.li
-                initial={{ opacity: 0, y: 6 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: 0.25 }}>
-                A staging environment so we could test without touching prod
-              </motion.li>
-              <motion.li
-                initial={{ opacity: 0, y: 6 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: 0.3 }}>
-                PostHog wired up so product calls had real numbers behind them
-              </motion.li>
+              {recentWork.map((item, i) => (
+                <motion.li
+                  key={item}
+                  initial={{ opacity: 0, y: 6 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: i * 0.05 }}>
+                  {item}
+                </motion.li>
+              ))}
             </ul>
           </div>
           <motion.p
@@ -93,8 +71,9 @@ export default function AboutClient() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.35, delay: 0.05 }}>
-            Before all this — an internship, PR lead for a college club, and a
-            pile of side projects. Still adding to that pile.
+            Before all this — an internship, PR lead for a college club, 950+
+            LeetCode problems, and a pile of side projects. Still adding to
+            that pile.
           </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 8 }}
@@ -157,28 +136,43 @@ export default function AboutClient() {
               <CareerTimelineFixed
                 items={[
                   {
+                    title: "Founding Software Engineer",
+                    org: "Promosync",
+                    period: "Jul 2026 – Present",
+                    summary:
+                      "Building and scaling a promotion planning and compliance B2B SaaS platform for FMCG suppliers selling into major Australian retailers.",
+                    achievements: [
+                      "Built retailer integrations for 7-Eleven, Ampol, BP, Foodland and others: exporting promotion plans that match each retailer's submission format byte-for-byte, and parsing confirmation files to verify compliance",
+                      "Implemented multi-tenant database isolation with PostgreSQL Row-Level Security (RLS), alongside rigorous security testing",
+                      "Developed a versioned change-request workflow with audit logging and visual compare views",
+                      "Introduced AI-assisted workflows using Claude Code for automated code review and test-first development",
+                    ],
+                  },
+                  {
                     title: "Software Developer",
                     org: "Chefadora",
-                    period: "Nov 2024 – Present",
+                    period: "Nov 2024 – Jul 2026",
                     summary:
-                      "Building scalable backend services, delivering seamless mobile/web experiences, and driving innovation through automation and AI-driven systems.",
+                      "AI-powered recipe platform serving 100K+ monthly active users across 180+ countries.",
                     achievements: [
-                      "Built AI agents that automated 80% of manual operations",
-                      "Collaborated directly with founders to shape product strategy and ship impactful features to a global audience",
-                      "Shipped the Cooking Mode feature from zero to production",
-                      "Set up CI/CD pipelines and staging environment for the team",
-                      "Integrated PostHog for data-driven product decisions",
+                      "Architected and launched a global subscription and payment platform on Stripe, enabling recurring billing across multiple international markets",
+                      "Led end-to-end development of Cooking Mode, an AI-powered real-time cooking assistant delivering guided, step-by-step recipe experiences",
+                      "Built Adora, an AI conversational assistant for personalized recipe discovery, cooking guidance and user engagement",
+                      "Developed an LLM evaluation framework using LLM-as-a-Judge techniques to benchmark prompt quality and improve production AI workflows",
+                      "Integrated Google Analytics, Google Search Console and PostHog for product analytics and SEO monitoring, and partnered closely with the founders to turn product vision into customer-facing features",
                     ],
                   },
                   {
                     title: "Software Developer",
                     org: "Zarle Infotech",
-                    period: "Nov 2024 – Present",
+                    period: "Nov 2024 – Jul 2026",
                     summary:
-                      "Contributing to full‑stack initiatives using TypeScript, Vercel and more. Hybrid, Noida.",
+                      "Full-stack engineering across backend, infrastructure and mobile. Hybrid, Noida.",
                     achievements: [
-                      "Built scalable backend APIs and system architecture that kept up with rapid product growth",
-                      "Fixed performance issues impacting mobile app responsiveness",
+                      "Architected backend infrastructure for core product features: database schemas, API contracts, caching strategies, and an AI-powered data ingestion platform that automated creator content collection",
+                      "Built CI/CD pipelines and infrastructure automation with Docker, AWS and Terraform, cutting deployment time by 70%",
+                      "Set up standardized dev and staging environments with automated E2E testing workflows to reduce regressions",
+                      "Built and enhanced React Native apps: optimized rendering, reduced startup time by 40%, and improved stability across Android and iOS",
                     ],
                   },
                   {
@@ -236,8 +230,40 @@ export default function AboutClient() {
                       "Managed WordPress backend — adding products and optimizing user experience",
                     ],
                   },
+                  {
+                    title: "B.Tech",
+                    org: "Maharaja Agrasen Institute of Technology, Delhi",
+                    period: "Jul 2020 – Jul 2024",
+                    summary: "Bachelor of Technology. CGPA: 8.6.",
+                  },
                 ]}
               />
+            </CardContent>
+          </Card>
+        </motion.div>
+      </section>
+
+      <section className="mt-10" aria-labelledby="achievements-heading">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}>
+          <Card>
+            <CardHeader>
+              <CardTitle id="achievements-heading">Achievements</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3">
+                {achievements.map((a) => (
+                  <li
+                    key={a}
+                    className="flex items-start gap-3 text-sm text-muted-foreground leading-relaxed md:text-base">
+                    <Trophy className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
+                    <span>{a}</span>
+                  </li>
+                ))}
+              </ul>
             </CardContent>
           </Card>
         </motion.div>

@@ -70,9 +70,10 @@ export function Hero() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}>
-              I&apos;m Prasan Bora — a software engineer building web apps,
-              mobile apps, backend systems, and AI integrations. Clean code,
-              shipped fast, with Next.js, React Native, NestJS, and TypeScript.
+              I&apos;m Prasan Bora — founding software engineer at Promosync,
+              building B2B SaaS for FMCG promotion planning. Before that I
+              shipped AI features and a global subscription platform at
+              Chefadora. Next.js, React Native, NestJS, TypeScript, and LLMs.
             </motion.p>
 
             <motion.div

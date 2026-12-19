@@ -4,29 +4,29 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Sparkles, Server, Smartphone, Code2 } from "lucide-react";
+import { ArrowRight, Sparkles, Server, Smartphone, Cloud } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const highlights = [
   {
     icon: Sparkles,
-    title: "AI Agents",
-    description: "Automated 80% of manual ops",
+    title: "AI & LLMs",
+    description: "Cooking Mode, Adora, LLM evals",
   },
   {
     icon: Server,
-    title: "Backend APIs",
-    description: "Built for real traffic",
+    title: "Multi-tenant SaaS",
+    description: "Postgres RLS, audit logging",
   },
   {
     icon: Smartphone,
-    title: "Mobile Apps",
-    description: "React Native, shipped fast",
+    title: "Web & Mobile",
+    description: "Next.js, React Native — 40% faster startup",
   },
   {
-    icon: Code2,
-    title: "Web Apps",
-    description: "Next.js, TypeScript",
+    icon: Cloud,
+    title: "CI/CD & Cloud",
+    description: "Docker, AWS, Terraform — 70% faster deploys",
   },
 ];
 
@@ -46,7 +46,7 @@ const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
@@ -113,9 +113,10 @@ export function AboutPreview() {
               transition={{ duration: 0.5, delay: 0.15 }}
               className="lead mb-8">
               Prasan Bora is a software engineer working across the entire
-              stack — mobile, web, backend, AI. Shipped features used by real
-              people, fixed bugs at 2am, and learned that good code is code
-              that actually solves the problem.
+              stack — mobile, web, backend, AI. Founding engineer at Promosync
+              today; before that, built core product features at Chefadora, a
+              recipe platform serving 100K+ monthly users in 180+ countries.
+              Learned that good code is code that actually solves the problem.
             </motion.p>
 
             {/* Highlight Cards */}
