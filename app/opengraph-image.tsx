@@ -33,7 +33,7 @@ export default function OGImage() {
             }}
           />
           <span style={{ fontSize: 28, fontWeight: 600, letterSpacing: -0.5 }}>
-            prasanbora.app
+            {SITE.domain}
           </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>

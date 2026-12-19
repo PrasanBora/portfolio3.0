@@ -8,8 +8,11 @@ export const SITE = {
     "Prasan Bora — Software Engineer and Full Stack Developer building web, mobile, and AI products with Next.js, React Native, NestJS, and TypeScript.",
   longDescription:
     "Prasan Bora is a software engineer and full stack developer based in India. He builds scalable web applications, React Native mobile apps, NestJS backends, and AI-powered features. Explore Prasan Bora's portfolio, projects, work experience, and tech stack.",
-  url: "https://www.prasanbora.app",
-  domain: "prasanbora.app",
+  // Live deployment. prasanbora.app is not registered (NXDOMAIN), so canonicals,
+  // sitemap, OG images and JSON-LD must not point at it. If you register the
+  // domain and attach it in Vercel, change `url` and `domain` back together.
+  url: "https://portfolio3-0-mocha.vercel.app",
+  domain: "portfolio3-0-mocha.vercel.app",
   locale: "en_US",
   email: "prasanbora23@gmail.com",
   twitterHandle: "@prasan_bora",
