@@ -1,90 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="t d">
   <title id="t">Promosync — promotion planning and compliance</title>
   <desc id="d">Diagram of the Promosync flow: plan, export in the retailer's format, submit, and verify the confirmation file, with tenant isolation underneath.</desc>
+  <!--
+    Promosync brand palette (from promosync.ai):
+      background  #08090a   text #f5f5f5   muted #a3a3a3
+      accent      #d200f1   (logo magenta; shapes and large type)
+      accent text #e47bf6   (lighter tint of the accent for small text, 8:1 on the background)
+  -->
   <defs>
     <radialGradient id="bg" cx="25%" cy="20%" r="95%">
-      <stop offset="0" stop-color="#1f4d4a"/>
-      <stop offset="0.55" stop-color="#0a0a0a"/>
-      <stop offset="1" stop-color="#050505"/>
+      <stop offset="0" stop-color="#3a0a47"/>
+      <stop offset="0.55" stop-color="#08090a"/>
+      <stop offset="1" stop-color="#040405"/>
     </radialGradient>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#6dbfb8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#d200f1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
 
-  <rect width="1600" height="900" fill="url(#bg)"/>
+  <!--
+    Canvas is 16:10 so it fits the home Featured Work card uncropped; the 16:9
+    Works card trims ~50px off the top and bottom, which is empty space.
+  -->
+  <rect width="1600" height="1000" fill="url(#bg)"/>
 
+  <g transform="translate(0 40)">
   <!-- Heading -->
   <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="80" y="140" font-size="26" font-weight="700" letter-spacing="7" fill="#6dbfb8">PROMOSYNC</text>
-    <text x="80" y="205" font-size="44" font-weight="700" fill="#ededed">Promotion planning &amp; compliance</text>
-    <text x="80" y="250" font-size="26" fill="#a8a8a8">for FMCG suppliers selling into major Australian retailers</text>
+    <text x="80" y="140" font-size="26" font-weight="700" letter-spacing="7" fill="#d200f1">PROMOSYNC</text>
+    <text x="80" y="205" font-size="44" font-weight="700" fill="#f5f5f5">Promotion planning &amp; compliance</text>
+    <text x="80" y="250" font-size="26" fill="#a3a3a3">for FMCG suppliers selling into major Australian retailers</text>
   </g>
 
   <!-- Pipeline cards -->
   <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <g fill="#ffffff" fill-opacity="0.045" stroke="#6dbfb8" stroke-opacity="0.4" stroke-width="2">
+    <g fill="#ffffff" fill-opacity="0.045" stroke="#d200f1" stroke-opacity="0.5" stroke-width="2">
       <rect x="80"   y="330" width="300" height="240" rx="22"/>
       <rect x="460"  y="330" width="300" height="240" rx="22"/>
       <rect x="840"  y="330" width="300" height="240" rx="22"/>
       <rect x="1220" y="330" width="300" height="240" rx="22"/>
     </g>
 
-    <g stroke="#6dbfb8" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <g stroke="#d200f1" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
       <line x1="388" y1="450" x2="452" y2="450"/>
       <line x1="768" y1="450" x2="832" y2="450"/>
       <line x1="1148" y1="450" x2="1212" y2="450"/>
     </g>
 
-    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#6dbfb8" letter-spacing="2">
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#e47bf6" letter-spacing="2">
       <text x="112"  y="384">01</text>
       <text x="492"  y="384">02</text>
       <text x="872"  y="384">03</text>
       <text x="1252" y="384">04</text>
     </g>
 
-    <g font-size="34" font-weight="700" fill="#ededed">
+    <g font-size="34" font-weight="700" fill="#f5f5f5">
       <text x="112"  y="440">Plan</text>
       <text x="492"  y="440">Export</text>
       <text x="872"  y="440">Submit</text>
       <text x="1252" y="440">Verify</text>
     </g>
 
-    <g font-size="21" fill="#a8a8a8">
+    <g font-size="21" fill="#a3a3a3">
       <text x="112"  y="486">Versioned change</text>
       <text x="112"  y="516">requests, audit log</text>
       <text x="492"  y="486">Matches each retailer's</text>
       <text x="492"  y="516">format byte-for-byte</text>
-      <text x="872"  y="486">7-Eleven · Ampol</text>
-      <text x="872"  y="516">BP · Foodland · more</text>
+      <text x="872"  y="486">Send the file to</text>
+      <text x="872"  y="516">each retailer</text>
       <text x="1252" y="486">Parse the confirmation</text>
       <text x="1252" y="516">file, check compliance</text>
     </g>
 
     <!-- Verified tick on step 4 -->
     <g transform="translate(1448 372)">
-      <circle r="26" fill="#6dbfb8" fill-opacity="0.18" stroke="#6dbfb8" stroke-width="2"/>
-      <path d="M-11 1 L-3 9 L12 -8" fill="none" stroke="#6dbfb8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle r="26" fill="#d200f1" fill-opacity="0.2" stroke="#d200f1" stroke-width="2"/>
+      <path d="M-11 1 L-3 9 L12 -8" fill="none" stroke="#e47bf6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
   </g>
 
   <!-- Tenant isolation band -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
-    <rect x="80" y="650" width="1440" height="110" rx="22" fill="#6dbfb8" fill-opacity="0.07" stroke="#6dbfb8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 8"/>
-    <g fill="#ffffff" fill-opacity="0.06" stroke="#6dbfb8" stroke-opacity="0.45" stroke-width="1.5">
+    <rect x="80" y="650" width="1440" height="110" rx="22" fill="#d200f1" fill-opacity="0.07" stroke="#d200f1" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 8"/>
+    <g fill="#ffffff" fill-opacity="0.06" stroke="#d200f1" stroke-opacity="0.55" stroke-width="1.5">
       <rect x="120"  y="680" width="130" height="50" rx="12"/>
       <rect x="270"  y="680" width="130" height="50" rx="12"/>
       <rect x="420"  y="680" width="130" height="50" rx="12"/>
     </g>
-    <g font-size="19" fill="#ededed" text-anchor="middle">
+    <g font-size="19" fill="#f5f5f5" text-anchor="middle">
       <text x="185" y="711">Tenant A</text>
       <text x="335" y="711">Tenant B</text>
       <text x="485" y="711">Tenant C</text>
     </g>
-    <text x="1480" y="702" font-size="22" fill="#a8a8a8" text-anchor="end">Multi-tenant isolation</text>
-    <text x="1480" y="734" font-size="22" fill="#6dbfb8" text-anchor="end">PostgreSQL Row-Level Security</text>
+    <text x="1480" y="702" font-size="22" fill="#a3a3a3" text-anchor="end">Multi-tenant isolation</text>
+    <text x="1480" y="734" font-size="22" fill="#e47bf6" text-anchor="end">PostgreSQL Row-Level Security</text>
   </g>
 
-  <text x="80" y="840" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#a8a8a8" letter-spacing="1">B2B SaaS · Founding engineer · 2026 – present</text>
+  <text x="80" y="840" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#a3a3a3" letter-spacing="1">B2B SaaS · Founding engineer · 2026 – present</text>
+  </g>
 </svg>
