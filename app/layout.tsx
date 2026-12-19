@@ -6,7 +6,6 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { Suspense } from "react";
 import { PageTransition } from "@/components/ui/page-transition";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
@@ -124,16 +123,14 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <Suspense fallback={null}>
-          <SiteHeader />
-          <main
-            id="main-content"
-            className="min-h-dvh bg-background text-foreground"
-          >
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <SiteFooter />
-        </Suspense>
+        <SiteHeader />
+        <main
+          id="main-content"
+          className="min-h-dvh bg-background text-foreground"
+        >
+          <PageTransition>{children}</PageTransition>
+        </main>
+        <SiteFooter />
         <Analytics />
       </body>
     </html>
