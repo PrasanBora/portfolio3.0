@@ -28,10 +28,10 @@ export default function WorksClient() {
           eyebrow="B2B SaaS · 2026–Present"
           title="Promosync"
           subtitle="Promotion planning & compliance platform"
-          description="Founding engineer on a platform that helps FMCG suppliers plan promotions and stay compliant with major Australian retailers. Built the retailer integrations for 7-Eleven, Ampol, BP, Foodland and others: exports that match each retailer's submission format byte-for-byte, and parsers that read confirmation files to verify compliance. Multi-tenant isolation runs on PostgreSQL Row-Level Security with dedicated security testing, and a versioned change-request workflow ships with audit logging and visual compare views."
+          description="Founding engineer on a platform that helps FMCG suppliers plan promotions and stay compliant with major Australian retailers. Built the retailer integrations for 7-Eleven, Ampol, BP, Foodland and others: exports that match each retailer's submission format byte-for-byte, and parsers that read confirmation files to verify compliance. Multi-tenant isolation runs on PostgreSQL Row-Level Security with dedicated security testing, and a versioned change-request workflow ships with audit logging and visual compare views. Also delivered the strategy plan and an MCP (Model Context Protocol) server, with data security maintained throughout."
           ctaHref="https://www.promosync.ai/"
           ctaLabel="Visit Promosync"
-          tags={["PostgreSQL", "Row-Level Security", "Retailer Integrations", "Audit Logging", "Claude Code"]}
+          tags={["PostgreSQL", "Row-Level Security", "Retailer Integrations", "Audit Logging", "MCP", "Claude Code"]}
         />
         <WorkCard
           imageSrc="/images/works/chefadora-hero.png"

@@ -26,12 +26,12 @@ const featuredWorks: FeaturedWorkItem[] = [
     title: "Promosync",
     subtitle: "Promotion planning & compliance platform",
     description:
-      "Founding engineer on a platform for FMCG suppliers selling into major Australian retailers. Built retailer integrations that export promotion plans byte-for-byte in each retailer's format and verify compliance from confirmation files, on multi-tenant Postgres with Row-Level Security.",
+      "Founding engineer on a platform for FMCG suppliers selling into major Australian retailers. Built retailer integrations that export promotion plans byte-for-byte in each retailer's format and verify compliance from confirmation files, on multi-tenant Postgres with Row-Level Security. Also delivered the strategy plan and an MCP server, with data security maintained.",
     image: "/images/works/promosync-hero.svg",
     imageAlt:
       "Promosync — promotion planning and compliance platform built by Prasan Bora",
     href: "https://www.promosync.ai/",
-    tags: ["PostgreSQL", "Row-Level Security", "Retailer Integrations", "Claude Code"],
+    tags: ["PostgreSQL", "Row-Level Security", "Retailer Integrations", "MCP", "Claude Code"],
   },
   {
     id: 1,

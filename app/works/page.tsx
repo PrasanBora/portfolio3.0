@@ -25,7 +25,7 @@ const works = [
     url: "https://www.promosync.ai/",
     image: absoluteUrl("/images/works/promosync-hero.svg"),
     description:
-      "Promotion planning and compliance B2B SaaS for FMCG suppliers selling into major Australian retailers. Retailer-format exports, confirmation-file verification, and multi-tenant isolation with PostgreSQL Row-Level Security.",
+      "Promotion planning and compliance B2B SaaS for FMCG suppliers selling into major Australian retailers. Retailer-format exports, confirmation-file verification, and multi-tenant isolation with PostgreSQL Row-Level Security. Includes the strategy plan and an MCP server, with data security maintained.",
   },
   {
     name: "Chefadora",
