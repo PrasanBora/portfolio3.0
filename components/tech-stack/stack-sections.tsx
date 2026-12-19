@@ -73,6 +73,11 @@ const backendSkills: Item[] = [
     icon: <Code2 className="size-5" />,
   },
   {
+    title: "Go",
+    desc: "Gateway & infra side projects",
+    icon: <Code2 className="size-5" />,
+  },
+  {
     title: "Node.js",
     desc: "JavaScript runtime for servers",
     icon: <Server className="size-5" />,
@@ -112,13 +117,51 @@ const databaseSkills: Item[] = [
   },
   {
     title: "PostgreSQL",
-    desc: "Advanced relational database",
+    desc: "Relational DB, multi-tenant RLS",
+    icon: <Database className="size-5" />,
+  },
+  {
+    title: "SQL",
+    desc: "Schema design & query tuning",
     icon: <Database className="size-5" />,
   },
   {
     title: "Redis",
     desc: "In-memory data structure store",
     icon: <Cpu className="size-5" />,
+  },
+];
+
+const aiSkills: Item[] = [
+  {
+    title: "Anthropic API (Claude)",
+    desc: "Assistants and agentic workflows",
+    icon: <Bot className="size-5" />,
+  },
+  {
+    title: "OpenAI API",
+    desc: "LLM integrations",
+    icon: <Bot className="size-5" />,
+  },
+  {
+    title: "Azure AI Foundry",
+    desc: "Hosted models & deployments",
+    icon: <Cloud className="size-5" />,
+  },
+  {
+    title: "Prompt Engineering",
+    desc: "Reliable, testable prompts",
+    icon: <Bot className="size-5" />,
+  },
+  {
+    title: "LLM Evaluation",
+    desc: "LLM-as-a-Judge benchmarking",
+    icon: <TestTube className="size-5" />,
+  },
+  {
+    title: "Claude Code",
+    desc: "AI-assisted review & test-first dev",
+    icon: <Bot className="size-5" />,
   },
 ];
 
@@ -159,6 +202,21 @@ const toolsSkills: Item[] = [
     icon: <BarChart className="size-5" />,
   },
   {
+    title: "Google Analytics",
+    desc: "Traffic & conversion tracking",
+    icon: <BarChart className="size-5" />,
+  },
+  {
+    title: "Search Console",
+    desc: "SEO performance monitoring",
+    icon: <Search className="size-5" />,
+  },
+  {
+    title: "Stripe",
+    desc: "Payments & subscriptions",
+    icon: <Plug className="size-5" />,
+  },
+  {
     title: "Android Studio",
     desc: "Android development IDE",
     icon: <Smartphone className="size-5" />,
@@ -167,11 +225,6 @@ const toolsSkills: Item[] = [
     title: "Xcode",
     desc: "iOS development IDE",
     icon: <Smartphone className="size-5" />,
-  },
-  {
-    title: "OpenAI API",
-    desc: "AI integrations",
-    icon: <Bot className="size-5" />,
   },
   {
     title: "Figma",
@@ -210,6 +263,16 @@ const services: Item[] = [
     title: "Backend & APIs",
     desc: "The stuff that makes apps work.",
     icon: <Server className="size-5" />,
+  },
+  {
+    title: "AI & LLM Integrations",
+    desc: "Assistants, evals, prompt pipelines.",
+    icon: <Bot className="size-5" />,
+  },
+  {
+    title: "CI/CD & DevOps",
+    desc: "Docker, AWS, Terraform, staging.",
+    icon: <Container className="size-5" />,
   },
   {
     title: "Performance Fixes",
@@ -313,6 +376,18 @@ export function SkillsAndServices() {
           Databases
         </motion.h2>
         <SectionGrid items={databaseSkills} />
+      </section>
+
+      <section className="space-y-6">
+        <motion.h2
+          className="text-2xl font-bold"
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.35 }}>
+          AI & LLMs
+        </motion.h2>
+        <SectionGrid items={aiSkills} />
       </section>
 
       <section className="space-y-6">

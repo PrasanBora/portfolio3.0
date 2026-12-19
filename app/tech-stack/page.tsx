@@ -5,7 +5,7 @@ import { breadcrumbJsonLd, buildMetadata, SITE } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: `Tech Stack & Skills — Prasan Bora`,
-  description: `Technologies and tools ${SITE.fullName} works with: Next.js, React Native, NestJS, TypeScript, Node.js, PostgreSQL, AWS, Docker, AI integrations, and more.`,
+  description: `Technologies and tools ${SITE.fullName} works with: Next.js, React Native, NestJS, TypeScript, Node.js, PostgreSQL, AWS, Docker, Terraform, Stripe, Claude and OpenAI integrations, LLM evaluation, and more.`,
   path: "/tech-stack",
   keywords: [
     "Prasan Bora tech stack",
