@@ -5,7 +5,7 @@ import { breadcrumbJsonLd, buildMetadata, SITE } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: `Projects by Prasan Bora — Open Source & Side Projects`,
-  description: `Open-source side projects by ${SITE.fullName}: full-stack apps, real-time chat, browser extensions, games, and more — all built to learn and ship.`,
+  description: `Open-source side projects by ${SITE.fullName}: an LLM inference gateway in Go, a queue-backed Reel frame extractor, full-stack apps, real-time chat, browser extensions, games, and more — all built to learn and ship.`,
   path: "/projects",
   keywords: [
     "Prasan Bora projects",

@@ -3,6 +3,54 @@ import { NextResponse } from "next/server"
 export async function GET() {
   const projects = [
     {
+      id: "llm-inference-gateway",
+      title: "LLM Inference Gateway",
+      date: "Jul 2026 - Aug 2026",
+      description:
+        "A provider-agnostic control plane for LLM inference, written in Go. Applications talk to one gateway, which owns routing, failover, caching, token-aware rate limiting and cost accounting so every team doesn't rebuild them.",
+      features: [
+        "Policy Routing Engine",
+        "Retry, Circuit Breaking & Failover",
+        "Two-tier Response Cache",
+        "Token-aware Limits & Cost Metering",
+      ],
+      stats: [
+        { value: "Go, race-detector clean", label: "Stack" },
+        { value: "Conformance-tested adapters", label: "Providers" },
+        { value: "Chaos suite", label: "Resilience" },
+      ],
+      tech: ["Go", "LLM APIs", "Caching", "Rate Limiting", "Observability"],
+      tags: ["AI", "Infrastructure", "Backend"],
+      demo: "",
+      repo: "https://github.com/PrasanBora/llm-inference-gateway",
+      image: "/images/projects/llm-inference-gateway.svg",
+      imageAlt: "LLM Inference Gateway — apps, a gateway handling routing, caching and limits, and LLM providers",
+    },
+    {
+      id: "reelframe",
+      title: "ReelFrame",
+      date: "Jun 2026",
+      description:
+        "Extract image frames from a time range of a public Instagram Reel. Paste a URL, pick a start and end time, choose how to sample, and get a gallery you can preview, copy, or download as a ZIP. Long-running ffmpeg jobs run on a queue-backed worker, not serverless.",
+      features: [
+        "Start / End Time Range",
+        "Every-N-seconds or N-frames Sampling",
+        "PNG / JPG Output & ZIP Download",
+        "Rate Limits & Auto-cleanup",
+      ],
+      stats: [
+        { value: "Queue-backed worker", label: "Architecture" },
+        { value: "Fully Dockerized", label: "Deploy" },
+        { value: "Presigned S3 URLs", label: "Delivery" },
+      ],
+      tech: ["Next.js", "TypeScript", "BullMQ", "PostgreSQL", "Redis", "ffmpeg", "S3"],
+      tags: ["Full-Stack", "Media", "Tools"],
+      demo: "",
+      repo: "https://github.com/PrasanBora/reelframe",
+      image: "/images/projects/reelframe.svg",
+      imageAlt: "ReelFrame — a Reel URL, a time range selector and a gallery of extracted frames",
+    },
+    {
       id: "video-caption-tool",
       title: "Video Caption Tool",
       date: "Feb 2026",
@@ -31,17 +79,17 @@ export async function GET() {
       title: "LinkedIn Clone",
       date: "Oct 2024 - Nov 2024",
       description:
-        "A full-stack LinkedIn clone built with the MERN stack featuring user profiles, posts, connections, and search functionality. Implements secure authentication and a responsive social media experience.",
+        "A full-stack social platform built with the MERN stack: user authentication, connection requests, post interactions (likes and comments), user search, and email notifications.",
       features: [
-        "User Profiles & Posts",
+        "Likes & Comments",
         "Connection Requests",
-        "Secure Authentication",
-        "Responsive Design",
+        "User Search",
+        "Email Notifications",
       ],
       stats: [
         { value: "Full MERN stack", label: "Architecture" },
         { value: "JWT auth", label: "Security" },
-        { value: "Real-time updates", label: "Experience" },
+        { value: "Email notifications", label: "Engagement" },
       ],
       tech: ["MongoDB", "Express", "React", "Node.js"],
       tags: ["Web", "Full-Stack", "Social"],

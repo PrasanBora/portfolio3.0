@@ -19,7 +19,8 @@ export default function ProjectsClient() {
         </h1>
         <p className="lead mt-4 max-w-2xl">
           Not everything needs a business case. Open-source side projects —
-          full-stack apps, real-time systems, browser extensions, a few games.
+          an LLM gateway in Go, queue-backed media tools, full-stack apps,
+          real-time systems, browser extensions, a few games.
         </p>
       </motion.header>
 
