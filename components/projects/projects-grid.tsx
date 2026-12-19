@@ -1,48 +1,15 @@
 "use client";
 
-import useSWR from "swr";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Calendar, ExternalLink, Github } from "lucide-react";
+import type { Project } from "@/lib/projects";
 
-type Project = {
-  id: string;
-  title: string;
-  date: string;
-  description: string;
-  features: string[];
-  stats: { value: string; label: string }[];
-  tech: string[];
-  tags: string[];
-  demo?: string;
-  repo?: string;
-  image?: string;
-  imageAlt?: string;
-};
-
-const fetcher = (url: string) => fetch(url).then((r) => r.json());
-
-export function ProjectsGrid() {
-  const { data = [], isLoading } = useSWR<Project[]>("/api/projects", fetcher);
-
-  if (isLoading) {
-    return (
-      <div className="space-y-24">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div
-            key={i}
-            className="h-80 animate-pulse rounded-2xl bg-muted"
-            aria-hidden
-          />
-        ))}
-      </div>
-    );
-  }
-
+export function ProjectsGrid({ projects }: { projects: Project[] }) {
   return (
     <div className="space-y-28 md:space-y-36">
-      {data.map((project, idx) => {
+      {projects.map((project, idx) => {
         const isEven = idx % 2 === 0;
 
         return (

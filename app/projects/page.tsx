@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ProjectsClient from "./projects-client";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbJsonLd, buildMetadata, SITE } from "@/lib/seo";
+import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = buildMetadata({
   title: `Projects by Prasan Bora — Open Source & Side Projects`,
@@ -26,7 +27,7 @@ export default function ProjectsPage() {
           { name: "Projects", path: "/projects" },
         ])}
       />
-      <ProjectsClient />
+      <ProjectsClient projects={projects} />
     </>
   );
 }

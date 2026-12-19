@@ -4,8 +4,9 @@ import { motion } from "framer-motion";
 import { ProjectsGrid } from "@/components/projects/projects-grid";
 import { Button } from "@/components/ui/button";
 import { Github } from "lucide-react";
+import type { Project } from "@/lib/projects";
 
-export default function ProjectsClient() {
+export default function ProjectsClient({ projects }: { projects: Project[] }) {
   return (
     <article className="mx-auto max-w-6xl px-4 section-padding">
       <motion.header
@@ -24,7 +25,7 @@ export default function ProjectsClient() {
         </p>
       </motion.header>
 
-      <ProjectsGrid />
+      <ProjectsGrid projects={projects} />
 
       <motion.aside
         initial={{ opacity: 0, y: 20 }}
