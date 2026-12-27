@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="t">How a token bucket rate limiter works</title>
+  <desc id="d">Tokens are added to a bucket at a steady rate up to a maximum. Each request takes one token. If a token is available the request is allowed; if the bucket is empty the request is denied with a 429 response.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8a8a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6dbfb8"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e5737a"/></marker>
+    <marker id="y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0b565"/></marker>
+  </defs>
+  <rect width="960" height="420" rx="16" fill="#0f1111"/>
+
+  <!-- refill -->
+  <text x="480" y="44" text-anchor="middle" fill="#e0b565" font-size="14" font-weight="700" letter-spacing="1.5">REFILL · 1 TOKEN EVERY SECOND</text>
+  <path d="M480 56V112" stroke="#e0b565" stroke-width="2" fill="none" marker-end="url(#y)"/>
+
+  <!-- bucket -->
+  <path d="M392 124V300a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V124" fill="#161919" stroke="#6dbfb8" stroke-width="2.5"/>
+  <text x="480" y="352" text-anchor="middle" fill="#f2f2f2" font-size="17" font-weight="600">Bucket: holds up to 5 tokens</text>
+  <text x="480" y="374" text-anchor="middle" fill="#a8a8a8" font-size="13">extra tokens overflow and are lost</text>
+  <g fill="#6dbfb8">
+    <circle cx="436" cy="284" r="17"/><circle cx="480" cy="284" r="17"/><circle cx="524" cy="284" r="17"/>
+  </g>
+  <g fill="none" stroke="#6dbfb8" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 4">
+    <circle cx="458" cy="244" r="17"/><circle cx="502" cy="244" r="17"/>
+  </g>
+  <text x="480" y="186" text-anchor="middle" fill="#a8a8a8" font-size="13">3 of 5 left</text>
+
+  <!-- requests -->
+  <g font-size="17" font-weight="600" fill="#f2f2f2" text-anchor="middle">
+    <rect x="40" y="184" width="170" height="76" rx="10" fill="#1b1e1e" stroke="#3a3f3f"/>
+    <text x="125" y="217">Request</text>
+    <text x="125" y="240" font-size="13" font-weight="400" fill="#a8a8a8">needs one token</text>
+  </g>
+  <path d="M210 222H384" stroke="#8a8a8a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <!-- outcomes -->
+  <path d="M568 196H676" stroke="#6dbfb8" stroke-width="2" fill="none" marker-end="url(#g)"/>
+  <text x="622" y="186" text-anchor="middle" fill="#6dbfb8" font-size="13">token available</text>
+  <rect x="680" y="160" width="240" height="72" rx="10" fill="#6dbfb8" fill-opacity="0.1" stroke="#6dbfb8" stroke-opacity="0.8"/>
+  <text x="800" y="192" text-anchor="middle" fill="#f2f2f2" font-size="17" font-weight="600">Allowed</text>
+  <text x="800" y="214" text-anchor="middle" fill="#a8a8a8" font-size="13">take one token, pass it on</text>
+
+  <path d="M568 290H676" stroke="#e5737a" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#r)"/>
+  <text x="622" y="280" text-anchor="middle" fill="#e5737a" font-size="13">bucket empty</text>
+  <rect x="680" y="254" width="240" height="72" rx="10" fill="#e5737a" fill-opacity="0.1" stroke="#e5737a" stroke-opacity="0.75"/>
+  <text x="800" y="286" text-anchor="middle" fill="#f2f2f2" font-size="17" font-weight="600">Denied · 429</text>
+  <text x="800" y="308" text-anchor="middle" fill="#a8a8a8" font-size="13">"try again in 600 ms"</text>
+</svg>
