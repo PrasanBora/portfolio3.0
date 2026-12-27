@@ -35,6 +35,7 @@ const navLinks = [
   { href: "/works", label: "Works" },
   { href: "/projects", label: "Projects" },
   { href: "/tech-stack", label: "Skills — Tech Stacks" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 

@@ -107,6 +107,13 @@ export function SiteFooter() {
                   Tech Stack
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/blog"
+                  className="text-muted-foreground hover:text-foreground transition-colors">
+                  Blog
+                </Link>
+              </li>
             </ul>
           </nav>
 

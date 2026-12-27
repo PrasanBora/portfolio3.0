@@ -206,3 +206,142 @@
 .stagger-3 { animation-delay: 0.3s; }
 .stagger-4 { animation-delay: 0.4s; }
 .stagger-5 { animation-delay: 0.5s; }
+
+/* Blog article body (markdown rendered to HTML by lib/blog.ts) */
+.blog-prose {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: color-mix(in oklab, var(--foreground) 88%, transparent);
+  overflow-wrap: break-word;
+}
+.blog-prose > :first-child {
+  margin-top: 0;
+}
+.blog-prose p,
+.blog-prose ul,
+.blog-prose ol,
+.blog-prose blockquote,
+.blog-prose table,
+.blog-prose figure {
+  margin: 1.25rem 0;
+}
+.blog-prose h2,
+.blog-prose h3,
+.blog-prose h4 {
+  color: var(--foreground);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  scroll-margin-top: 5rem; /* clear the sticky header on anchor jumps */
+}
+.blog-prose h2 {
+  font-size: 1.75rem;
+  margin: 3rem 0 1rem;
+}
+.blog-prose h3 {
+  font-size: 1.3rem;
+  margin: 2.25rem 0 0.75rem;
+}
+.blog-prose h4 {
+  font-size: 1.1rem;
+  margin: 1.75rem 0 0.5rem;
+}
+.blog-prose strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.blog-prose a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--primary) 40%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+.blog-prose a:hover {
+  text-decoration-color: var(--primary);
+}
+.blog-prose ul,
+.blog-prose ol {
+  padding-left: 1.5rem;
+}
+.blog-prose ul {
+  list-style: disc;
+}
+.blog-prose ol {
+  list-style: decimal;
+}
+.blog-prose li {
+  margin: 0.4rem 0;
+}
+.blog-prose li::marker {
+  color: var(--primary);
+}
+.blog-prose hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 3rem 0;
+}
+.blog-prose blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 1rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+.blog-prose img {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  max-width: 100%;
+  height: auto;
+}
+.blog-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+.blog-prose th,
+.blog-prose td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+.blog-prose th {
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+/* Inline code */
+.blog-prose :not(pre) > code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875em;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.375rem;
+  color: var(--foreground);
+}
+
+/* Code blocks (highlighted at build time by Shiki, light + dark themes) */
+.blog-prose pre {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.125rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+.blog-prose pre > code {
+  display: grid;
+  min-width: max-content;
+}
+.blog-prose pre span {
+  color: var(--shiki-light);
+}
+.dark .blog-prose pre span {
+  color: var(--shiki-dark);
+}
