@@ -11,11 +11,9 @@ const EMAIL = "prasanbora23@gmail.com";
 export function CTASection() {
   const [copied, setCopied] = useState(false);
 
-  const handleEmailClick = () => {
-    const subject = encodeURIComponent("Hey Prasan – Let's Connect");
-    const body = encodeURIComponent("Hi Prasan,\n\nI came across your portfolio and wanted to reach out about...\n\n");
-    window.open(`https://mail.google.com/mail/?view=cm&to=${EMAIL}&su=${subject}&body=${body}`, "_blank");
-  };
+  const subject = encodeURIComponent("Hey Prasan – Let's Connect");
+  const body = encodeURIComponent("Hi Prasan,\n\nI came across your portfolio and wanted to reach out about...\n\n");
+  const mailtoHref = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(EMAIL);
@@ -56,12 +54,12 @@ export function CTASection() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              onClick={handleEmailClick}
+            <a
+              href={mailtoHref}
               className="inline-flex items-center justify-center h-14 rounded-full px-10 text-base font-semibold bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-300">
               <Mail className="mr-2 h-5 w-5" />
               Open email client
-            </button>
+            </a>
             <Button
               asChild
               variant="outline"
