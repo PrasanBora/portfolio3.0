@@ -110,11 +110,23 @@ You do not need Vercel for this. The same thing can be a `deploy` job in the wor
 
 ---
 
-## Three things that go wrong
+## Four things that go wrong
 
-All three are from my own repositories.
+All four are from my own repositories.
 
-### 1. A check that is always red teaches you nothing
+### 1. The first run of this file failed, and it was right
+
+The pull request that added this post was the first thing the workflow ever checked. It got a red X.
+
+The type-check step could not find the type definitions for `three`, the 3D library behind the animated background on the home page. On my laptop the same command passed.
+
+The difference: the project never listed those type definitions as its own dependency. They were on my laptop only because another package had pulled them in, and my local install happened to make them visible. The clean machine in CI installs more strictly, so the project could not see them.
+
+The fix was one line in `package.json`. After that the whole run, from install to build, passed in 44 seconds.
+
+**Lesson:** this is "it works on my machine", caught before it mattered. It is the reason CI runs on a clean machine.
+
+### 2. A check that is always red teaches you nothing
 
 One of my other projects, an [LLM gateway written in Go](https://github.com/PrasanBora/llm-inference-gateway), has a bigger pipeline with three jobs: build and test, lint, and a scan for committed credentials.
 
@@ -124,7 +136,7 @@ For those five months the pipeline was red no matter what I pushed, which means 
 
 **Lesson:** fix or remove a failing check the day it breaks.
 
-### 2. A green build may not mean what you think
+### 3. A green build may not mean what you think
 
 This site's Next.js config has `ignoreBuildErrors: true`. With that setting, `pnpm build` succeeds even when the TypeScript has type errors.
 
@@ -132,7 +144,7 @@ If my CI only ran the build, it would show a green check on code that does not t
 
 **Lesson:** know what each check really covers.
 
-### 3. "latest" is not a version
+### 4. "latest" is not a version
 
 This project's `package.json` asks for the `latest` version of a few packages. While adding this blog I regenerated the lockfile, and one of them moved from 58.1.4 to 58.1.5 without my asking.
 
