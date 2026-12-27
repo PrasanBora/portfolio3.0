@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Calendar, ExternalLink, Github } from "lucide-react";
+import { Calendar, ExternalLink, Github, Scale } from "lucide-react";
 import type { Project } from "@/lib/projects";
 
 export function ProjectsGrid({ projects }: { projects: Project[] }) {
@@ -25,10 +25,18 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
           >
             {/* Content Side */}
             <div className="flex-1 space-y-6">
-              {/* Date */}
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Calendar className="h-4 w-4" />
-                <span>{project.date}</span>
+              {/* Date + open-source label */}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+                <span className="flex items-center gap-2">
+                  <Calendar className="h-4 w-4" />
+                  <span>{project.date}</span>
+                </span>
+                {project.license ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+                    <Scale className="h-3.5 w-3.5" aria-hidden="true" />
+                    Open Source · {project.license}
+                  </span>
+                ) : null}
               </div>
 
               {/* Title */}

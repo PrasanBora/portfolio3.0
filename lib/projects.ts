@@ -11,6 +11,9 @@ export type Project = {
   repo?: string
   image?: string
   imageAlt?: string
+  // SPDX id of the repo's LICENSE file. Set it only when the repo has one:
+  // it is what the "Open Source" label on the card claims.
+  license?: string
 }
 
 // Single source of truth for the Projects page. Rendered on the server so the
@@ -37,6 +40,7 @@ export const projects: Project[] = [
     tags: ["AI", "Infrastructure", "Backend"],
     demo: "",
     repo: "https://github.com/PrasanBora/llm-inference-gateway",
+    license: "MIT",
     image: "/images/projects/llm-inference-gateway.svg",
     imageAlt: "LLM Inference Gateway — apps, a gateway handling routing, caching and limits, and LLM providers",
   },
@@ -61,6 +65,7 @@ export const projects: Project[] = [
     tags: ["Full-Stack", "Media", "Tools"],
     demo: "",
     repo: "https://github.com/PrasanBora/reelframe",
+    license: "MIT",
     image: "/images/projects/reelframe.svg",
     imageAlt: "ReelFrame — a Reel URL, a time range selector and a gallery of extracted frames",
   },
