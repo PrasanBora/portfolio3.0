@@ -3,8 +3,6 @@ title: "CI/CD Explained Simply, with One 22-Line YAML File"
 description: "What CI and CD actually mean, shown with the real pipeline behind this blog: a 22-line GitHub Actions file that checks every change, and a Vercel setup that ships it in about a minute."
 date: "2026-12-27"
 tags: ["cicd", "devops", "githubactions", "beginners"]
-cover: "/images/blog/ci-cd-explained.png"
-coverAlt: "CI/CD explained simply: git push, install, type-check, build, deploy"
 ---
 
 This post reached you through a CI/CD pipeline. I wrote it as a markdown file and pushed it to GitHub. A machine checked that the site still builds. I merged it, and about a minute later it was live. I did not log in to a server or upload a single file.
