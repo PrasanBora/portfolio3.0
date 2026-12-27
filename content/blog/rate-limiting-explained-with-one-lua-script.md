@@ -3,8 +3,6 @@ title: "Rate Limiting Explained with One 43-Line Lua Script"
 description: "How a token bucket rate limiter works, shown with the 43-line Redis Lua script at the centre of a rate limiter I built, with real output and a race condition you can reproduce."
 date: "2026-12-27"
 tags: ["redis", "backend", "systemdesign", "beginners"]
-cover: "/images/blog/rate-limiting-explained.png"
-coverAlt: "Rate limiting explained simply: a request is allowed if there is a token in the bucket, otherwise it gets a 429"
 ---
 
 Every public API eventually meets a client that sends too many requests. Sometimes it is a bug in a retry loop. Sometimes it is a scraper. Sometimes it is someone guessing passwords.
